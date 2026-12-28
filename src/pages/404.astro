@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Page not found" description="There is no page at this address on the QuMine site.">
+  <script is:inline slot="head">window.plausible?.('404')</script>
+  <section class="wrap">
+    <h1>Page not found</h1>
+    <p>The link may be mistyped or out of date.</p>
+    <a class="button" href="/">Go to the homepage</a>
+  </section>
+</Page>
+<style>
+  section { min-height: 55vh; padding-block: clamp(3rem, 10vw, 7rem); }
+  p { max-width: 44ch; margin-block: 1.2rem 1.8rem; font-size: 1.05rem; }
+</style>

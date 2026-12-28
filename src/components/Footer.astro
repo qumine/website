@@ -1,0 +1,17 @@
+---
+import { projects } from '../projects';
+---
+<footer class="wrap">
+  <nav aria-label="QuMine links">
+    {projects.map(({ id, name }) => <a href={`https://${id}.qumine.io/docs/`}>QuMine {name}</a>)}
+    <a href="https://github.com/qumine">GitHub</a>
+    <a href="https://discord.gg/BaHJGws575">Discord</a>
+  </nav>
+  <small>Block textures by <a href="https://github.com/Poudingue/Vanilla-Normals-Renewed">Vanilla Normals Renewed</a> and <a href="https://opengameart.org/content/16x16-block-texture-set">ARoachIFoundOnMyPillow</a></small>
+</footer>
+<style>
+  footer { padding-block: 1rem 2.5rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding-block: 1rem; border-top: 1px solid var(--hairline); font-size: .875rem; }
+  nav a { padding-block: .65rem; font-weight: 400; }
+  small, small a { font-size: .82rem; font-weight: 400; color: var(--muted); }
+</style>

@@ -1,0 +1,35 @@
+---
+import { getImage } from 'astro:assets';
+import server from '../assets/server.webp';
+import serverDusk from '../assets/server-dusk.webp';
+import operator from '../assets/operator.webp';
+import operatorDusk from '../assets/operator-dusk.webp';
+import gateway from '../assets/gateway.webp';
+import gatewayDusk from '../assets/gateway-dusk.webp';
+
+const srcset = async (src: ImageMetadata) =>
+  (await getImage({ src, widths: [360, 720], width: 720, format: 'webp', quality: 88 })).srcSet.attribute;
+
+const islands = await Promise.all([
+  { id: 'server', day: server, night: serverDusk },
+  { id: 'operator', day: operator, night: operatorDusk },
+  { id: 'gateway', day: gateway, night: gatewayDusk },
+].map(async ({ id, day, night }) => ({ id, day: await srcset(day), night: await srcset(night) })));
+const fallback = await getImage({ src: server, width: 360, format: 'webp' });
+const sizes = '(max-width: 52rem) 64vw, 27rem';
+---
+<div class="islands" role="img" aria-label="Three floating block islands: a workshop with a server rack, a clock tower with a control console, and a portal with bridges to a cottage and a castle.">
+  {islands.map(({ id, day, night }) => (
+    <picture class={id}>
+      <source media="(prefers-color-scheme: dark)" srcset={night} sizes={sizes} />
+      <img src={fallback.src} srcset={day} sizes={sizes} alt="" width="720" height="480" />
+    </picture>
+  ))}
+</div>
+<style>
+  .islands { position: relative; width: 100%; aspect-ratio: 1 / .85; }
+  picture { position: absolute; width: 56%; }
+  .server { left: -3%; top: 3%; }
+  .operator { right: -4%; top: 1%; }
+  .gateway { left: 15%; bottom: 0; width: 70%; }
+</style>

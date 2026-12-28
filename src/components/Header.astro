@@ -1,0 +1,29 @@
+---
+import { projects } from '../projects';
+---
+<header>
+  <a class="wordmark" href="/" aria-label="QuMine home">
+    <img src="/images/icon.png" alt="" width="36" height="36" />
+    <span translate="no">QuMine</span>
+  </a>
+  <nav aria-label="Projects">
+    {projects.map(({ id, name }) => <a href={`https://${id}.qumine.io/`}>{name}</a>)}
+  </nav>
+</header>
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem 2rem;
+    padding: .75rem clamp(1rem, 2vw, 1.75rem);
+    background: var(--bg-nav);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .wordmark { display: flex; gap: .6rem; align-items: center; color: var(--heading); text-decoration: none;
+    font-size: 1.18rem; font-weight: 740; letter-spacing: -.05em; line-height: 1; }
+  nav { display: flex; gap: clamp(.75rem, 2vw, 1.5rem); }
+  nav a { padding-block: .4rem; color: var(--text); font-size: .9375rem; text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+</style>

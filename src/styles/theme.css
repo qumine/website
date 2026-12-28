@@ -1,0 +1,39 @@
+@import "@fontsource-variable/outfit";
+
+/* The palette of the QuMine documentation sites. Starlight supplies the neutral
+   colors there, so they are repeated here. The page follows the system theme. */
+:root {
+  color-scheme: light dark;
+  --accent: light-dark(#5441cd, #c5bcff);
+  --accent-low: light-dark(#eceaff, #272355);
+  --bg: light-dark(#fff, #101321);
+  --bg-nav: light-dark(#f8f9ff, #161a2c);
+  --bg-card: light-dark(#fafaff, #131729);
+  --heading: light-dark(#17181c, #fff);
+  --text: light-dark(#353841, #c1c3c8);
+  --muted: light-dark(#555962, #888c96);
+  --hairline: light-dark(#edeef3, #23262f);
+  --on-accent: light-dark(#fff, #17181c);
+  --font: ui-sans-serif, system-ui, sans-serif;
+  --display: 'Outfit Variable', var(--font);
+  --pad: clamp(1.25rem, 5vw, 4rem);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 var(--font); }
+.wrap { max-width: 78rem; margin-inline: auto; padding-inline: var(--pad); }
+h1, h2, h3 { margin: 0; font-family: var(--display); color: var(--heading); text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 4.65vw, 4rem); letter-spacing: -.048em; line-height: 1.02; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); letter-spacing: -.035em; line-height: 1.14; }
+h3 { font-size: 1.45rem; letter-spacing: -.03em; line-height: 1.2; }
+p { margin: 1rem 0; }
+a { color: var(--accent); font-weight: 600; text-underline-offset: .25em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .2rem; }
+img { display: block; max-width: 100%; height: auto; }
+.button { display: inline-block; padding: .8rem 1.2rem; border-radius: .6rem; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.button:hover { filter: brightness(1.12); }
+
+@media (max-width: 52rem) {
+  h1 { font-size: clamp(2.25rem, 11.7vw, 3.5rem); }
+}

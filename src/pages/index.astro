@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import Islands from '../components/Islands.astro';
+import { projects } from '../projects';
+
+const steps = [
+  ['Gateway finds the server', 'A player tries to join play.example.org. Gateway matches the address to the sleeping server and asks Operator to wake it.'],
+  ['Operator starts it', 'It brings the server back with the same world.'],
+  ['Server loads the world', 'Server checks the game files and starts Minecraft. Gateway can keep Java players on the loading screen during startup. If the wait runs out, they need to rejoin. Bedrock players need to rejoin by default.'],
+];
+const starts = [
+  ['I want one world', 'Start with Server. It works on its own.', 'Start your first server', 'https://server.qumine.io/docs/'],
+  ['I want several worlds or scheduled backups', 'Start with Operator. It runs each world with Server, so you don’t need to install Server yourself.', 'Create a server with Operator', 'https://operator.qumine.io/docs/'],
+  ['I already run servers on Kubernetes', 'Add Gateway to give each one its own address on a single public IP.', 'Route your first server', 'https://gateway.qumine.io/docs/'],
+];
+---
+<Page
+  home
+  title="Host Minecraft servers on Kubernetes"
+  description="Open source tools for hosting Minecraft on Kubernetes. Run a world with QuMine Server, manage several with Operator and route players by address with Gateway."
+>
+  <section class="wrap intro">
+    <div>
+      <h1>Host Minecraft on Kubernetes.</h1>
+      <p class="tagline">QuMine gives you open source tools for running Minecraft servers. Server runs a world, Operator manages several, and Gateway sends players to the right one by the address they type. Install only what you need.</p>
+      <div class="actions">
+        <a class="button" href="#start">Choose where to start</a>
+        <a href="https://github.com/qumine">View on GitHub</a>
+      </div>
+    </div>
+    <Islands />
+  </section>
+
+  <section class="wrap" id="projects">
+    <h2>The projects</h2>
+    <div class="projects">
+      {projects.map(({ id, name, logo, role, about }) => (
+        <article>
+          <Image src={logo} alt="" width={112} height={112} densities={[1, 2]} />
+          <h3>QuMine {name}</h3>
+          <p class="role">{role}</p>
+          <p>{about}</p>
+          <p class="links">
+            <a href={`https://${id}.qumine.io/`} aria-label={`QuMine ${name} website`}>Website</a>
+            <a href={`https://${id}.qumine.io/docs/`} aria-label={`QuMine ${name} documentation`}>Docs</a>
+            <a href={`https://github.com/qumine/${id}`} aria-label={`QuMine ${name} on GitHub`}>GitHub</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" id="together">
+    <h2>How they work together</h2>
+    <p class="lead">You can set up Operator to run a server on demand behind Gateway. The server then goes to sleep after it has been idle for a while, and wakes when a player joins.</p>
+    <ol>
+      {steps.map(([title, detail]) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+    </ol>
+    <a href="https://operator.qumine.io/docs/gateway/">Set up a server that sleeps and wakes</a>
+  </section>
+
+  <section class="wrap" id="start">
+    <h2>Where should you start?</h2>
+    <div class="starts">
+      {starts.map(([title, detail, label, href]) => (
+        <div><h3>{title}</h3><p>{detail}</p><a href={href}>{label}</a></div>
+      ))}
+    </div>
+    <p class="help">No Kubernetes cluster? <a href="https://server.qumine.io/docs/compose/">Run a Paper server with Docker Compose</a> on your own computer. If you’re not sure what fits, <a href="https://discord.gg/BaHJGws575">ask on Discord</a>. All three projects are open source under the Apache 2.0 license.</p>
+  </section>
+</Page>
+
+<style>
+  section { padding-block: clamp(2.25rem, 5vw, 4rem); position: relative; }
+  section + section::before { content: ''; position: absolute; inset: 0 var(--pad) auto; border-top: 1px solid var(--hairline); }
+  .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 5rem); align-items: center; }
+  .tagline { max-width: 44ch; font-size: clamp(1.05rem, 1.4vw, 1.18rem); margin-block: 1.45rem 1.85rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+  .actions a:last-child { color: var(--heading); text-decoration: none; }
+  .actions a:last-child:hover { text-decoration: underline; }
+
+  .projects, ol, .starts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); margin: 2rem 0 0; padding: 0; }
+  article { display: flex; flex-direction: column; padding: clamp(1.1rem, 2.2vw, 1.75rem); border: 1px solid var(--hairline); border-radius: .9rem; background: var(--bg-card); }
+  article h3 { margin-top: 1.1rem; }
+  article p { margin: .6rem 0 0; }
+  article .role { margin-top: .2rem; font-weight: 600; color: var(--accent); }
+  article .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: auto; padding-top: 1.25rem; }
+
+  .lead { max-width: 60ch; font-size: 1.04rem; }
+  ol { list-style: none; counter-reset: step; margin-block: 1.75rem; }
+  li { counter-increment: step; }
+  li::before { content: counter(step); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: 1rem;
+    border-radius: .6rem; background: var(--accent-low); color: var(--accent); font: 650 1.1rem/1 var(--display); }
+  li h3, .starts h3 { font-size: 1.2rem; }
+  li p, .starts p { margin: .5rem 0 0; }
+  .starts div { display: flex; flex-direction: column; align-items: start; padding-top: 1.2rem; border-top: 3px solid var(--accent-low); }
+  .starts a { margin-top: .8rem; }
+  .help { margin-top: 2.5rem; }
+
+  @media (max-width: 52rem) {
+    .intro, .projects, ol, .starts { grid-template-columns: minmax(0, 1fr); }
+    .intro { padding-top: 1.4rem; }
+    .intro :global(.islands) { max-width: 31rem; justify-self: center; }
+    .tagline { margin-block: 1rem 1.3rem; }
+  }
+</style>

@@ -1,0 +1,55 @@
+name: Pull Request
+
+on:
+  pull_request:
+  # Release repeats these checks and publishes the site they build.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Require full commit pins for external actions
+        run: |
+          ! grep -rnE '^ *(- *)?uses:' .github/workflows | grep -vE 'uses: *(\./|[^ ]+@[a-f0-9]{40}( |$))'
+      - name: Check workflow syntax and shell steps
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: Build the site and check local links
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.repository == 'qumine/website' && github.ref == 'refs/heads/main'
+        with:
+          path: dist
